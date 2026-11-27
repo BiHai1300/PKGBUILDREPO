@@ -17,7 +17,7 @@ source=("xpad.c::https://raw.githubusercontent.com/torvalds/linux/v7.3/drivers/i
 	"gamesirg7pro.patch")
 sha256sums=('b47281151829fc382c4bcb5f466865f476a6f4ebfacd617ee49393f99c1e3950'
             'ea3a4bed7a0d5ce816e7718a4af6d27053d28505323dcac571b1702025d35c44'
-            '2257f1e63b20ac008d6bf877113c5dbfd71a50d8a156c3bc930ed7dbb28186a4'
+            '5debf7e95703c3fd5611f5c762c8f0e9e1d9ca1793d5fb656738dd395d601e50'
             'bc23169cd69f8665300e58d7db3183a8d84d024cef42a63af9e41f0a87d92db4')
 
 prepare() {
