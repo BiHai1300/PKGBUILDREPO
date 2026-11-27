@@ -1,0 +1,25 @@
+pkgbase = redmi-perf-git
+	pkgver = r3.8941a19
+	pkgrel = 1
+	url = https://github.com/wanxinhao/redmi-perf
+	arch = x86_64
+	license = GPL-2.0-only
+	makedepends = git
+	makedepends = cargo
+	source = redmi-perf-git::git+https://github.com/wanxinhao/redmi-perf.git
+	sha256sums = SKIP
+
+pkgname = redmi-perf-git
+	pkgdesc = CLI for the Xiaomi/Redmi platform performance mode
+	depends = glibc
+	depends = libgcc
+	depends = redmi-perf-dkms-git
+	provides = redmi-perf=r3.8941a19
+	conflicts = redmi-perf
+
+pkgname = redmi-perf-dkms-git
+	pkgdesc = Kernel module for the Xiaomi/Redmi platform performance mode (DKMS)
+	install = redmi-perf-dkms-git.install
+	depends = dkms
+	provides = redmi-perf-dkms=r3.8941a19
+	conflicts = redmi-perf-dkms

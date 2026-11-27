@@ -1,0 +1,20 @@
+pkgbase = xpad-gamesirg7pro-dkms
+	pkgdesc = 包含适用于 Gamesir G7 Pro 的修复补丁的 Xbox 手柄内核驱动
+	pkgver = 7.3
+	pkgrel = 1
+	url = https://github.com/torvalds/linux
+	arch = any
+	license = GPL-2.0-or-later
+	depends = dkms
+	provides = xpad-dkms
+	conflicts = xpad-dkms
+	source = xpad.c::https://raw.githubusercontent.com/torvalds/linux/v7.3/drivers/input/joystick/xpad.c
+	source = Makefile
+	source = dkms.conf
+	source = gamesirg7pro.patch
+	sha256sums = b47281151829fc382c4bcb5f466865f476a6f4ebfacd617ee49393f99c1e3950
+	sha256sums = ea3a4bed7a0d5ce816e7718a4af6d27053d28505323dcac571b1702025d35c44
+	sha256sums = 5debf7e95703c3fd5611f5c762c8f0e9e1d9ca1793d5fb656738dd395d601e50
+	sha256sums = bc23169cd69f8665300e58d7db3183a8d84d024cef42a63af9e41f0a87d92db4
+
+pkgname = xpad-gamesirg7pro-dkms
