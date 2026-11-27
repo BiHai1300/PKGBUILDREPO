@@ -1,0 +1,36 @@
+# Maintainer: AlphaLynx <alphalynx at alphalynx dot dev>
+# Contributor: Antonis G. <capoiosct at gmail dot com>
+
+pkgname='xpad-gamesirg7pro-dkms'
+pkgver=7.3
+pkgrel=1
+pkgdesc='包含适用于 Gamesir G7 Pro 的修复补丁的 Xbox 手柄内核驱动'
+arch=('any')
+url='https://github.com/torvalds/linux'
+license=('GPL-2.0-or-later')
+depends=('dkms')
+provides=('xpad-dkms')
+conflicts=('xpad-dkms')
+source=("xpad.c::https://raw.githubusercontent.com/torvalds/linux/v7.3/drivers/input/joystick/xpad.c"
+	"Makefile"
+	"dkms.conf"
+	"gamesirg7pro.patch")
+sha256sums=('b47281151829fc382c4bcb5f466865f476a6f4ebfacd617ee49393f99c1e3950'
+            'ea3a4bed7a0d5ce816e7718a4af6d27053d28505323dcac571b1702025d35c44'
+            '2257f1e63b20ac008d6bf877113c5dbfd71a50d8a156c3bc930ed7dbb28186a4'
+            'bc23169cd69f8665300e58d7db3183a8d84d024cef42a63af9e41f0a87d92db4')
+
+prepare() {
+    cd $srcdir
+    patch --follow-symlinks -Np1 -i ./gamesirg7pro.patch
+}
+
+package() {
+    cd $srcdir
+    install -Dm644 xpad.c "$pkgdir/usr/src/xpad-$pkgver/xpad.c"
+    install -Dm644 Makefile "$pkgdir/usr/src/xpad-$pkgver/Makefile"
+    install -Dm644 dkms.conf "$pkgdir/usr/src/xpad-$pkgver/dkms.conf"
+
+    sed -i "s/PACKAGE_VERSION=\"0.4\"/PACKAGE_VERSION=\"$pkgver\"/" \
+        "$pkgdir/usr/src/xpad-$pkgver/dkms.conf"
+}
